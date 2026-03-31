@@ -1,0 +1,66 @@
+import React, { useState, useMemo } from 'react';
+import useLocalStorage from './hooks/useLocalStorage';
+import { calculateTargets, defaultProfile } from './utils/salesCalculations';
+import BusinessProfile from './components/Onboarding/BusinessProfile';
+import OutreachDashboard from './components/Dashboard/OutreachDashboard';
+import NetworkingPlanner from './components/Networking/NetworkingPlanner';
+
+function App() {
+  const [profile, setProfile] = useLocalStorage('sales-pulse-profile', defaultProfile);
+  const [activeTab, setActiveTab] = useState('metrics');
+
+  const targets = useMemo(() => {
+    return calculateTargets(profile);
+  }, [profile]);
+
+  return (
+    <div style={{ minHeight: '100vh', width: '100vw' }}>
+      <main style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
+        <header style={{ marginBottom: '3rem', textAlign: 'center' }}>
+          <h1 className="text-gradient" style={{ fontSize: '3.5rem', marginBottom: '0.5rem', fontWeight: '900' }}>SalesPulse</h1>
+          <p style={{ color: 'var(--color-text-dim)', fontSize: '1.1rem', letterSpacing: '0.1rem', textTransform: 'uppercase' }}>Precision Outbound Strategy</p>
+        </header>
+
+        <nav style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '3rem' }}>
+          <button 
+            onClick={() => setActiveTab('metrics')}
+            className={activeTab === 'metrics' ? 'glow-button' : 'glow-button'}
+            style={{ 
+              background: activeTab === 'metrics' ? 'var(--color-primary)' : 'rgba(255,255,255,0.05)',
+              boxShadow: activeTab === 'metrics' ? '0 0 20px var(--color-primary-glow)' : 'none',
+              border: '1px solid var(--color-border)'
+            }}
+          >
+            Outreach Strategy
+          </button>
+          <button 
+            onClick={() => setActiveTab('networking')}
+            className={activeTab === 'networking' ? 'glow-button' : 'glow-button'}
+            style={{ 
+              background: activeTab === 'networking' ? 'var(--color-primary)' : 'rgba(255,255,255,0.05)',
+              boxShadow: activeTab === 'networking' ? '0 0 20px var(--color-primary-glow)' : 'none',
+              border: '1px solid var(--color-border)'
+            }}
+          >
+            Networking & Weather
+          </button>
+        </nav>
+
+        {activeTab === 'metrics' && (
+          <section style={{ display: 'flex', flexDirection: 'column', gap: '4rem', paddingBottom: '5rem' }}>
+            <BusinessProfile profile={profile} setProfile={setProfile} />
+            <OutreachDashboard targets={targets} profile={profile} setProfile={setProfile} />
+          </section>
+        )}
+
+        {activeTab === 'networking' && (
+          <section style={{ paddingBottom: '5rem' }}>
+            <NetworkingPlanner />
+          </section>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default App;
