@@ -1,11 +1,14 @@
 import React, { useState, useMemo } from 'react';
 import useLocalStorage from './hooks/useLocalStorage';
+import { useAuth } from './hooks/useAuth';
 import { calculateTargets, defaultProfile } from './utils/salesCalculations';
+import AuthScreen from './components/Auth/AuthScreen';
 import BusinessProfile from './components/Onboarding/BusinessProfile';
 import OutreachDashboard from './components/Dashboard/OutreachDashboard';
 import NetworkingPlanner from './components/Networking/NetworkingPlanner';
 
 function App() {
+  const { user, loading, logout } = useAuth();
   const [profile, setProfile] = useLocalStorage('sales-pulse-profile', defaultProfile);
   const [activeTab, setActiveTab] = useState('metrics');
 
@@ -13,19 +16,55 @@ function App() {
     return calculateTargets(profile);
   }, [profile]);
 
+  if (loading) {
+    return (
+      <div style={{ minHeight: '100vh', width: '100vw', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <p style={{ color: 'var(--color-text-dim)', fontSize: '1rem' }}>Loading...</p>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <AuthScreen />;
+  }
+
   return (
     <div style={{ minHeight: '100vh', width: '100vw' }}>
       <main style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+          {user.email && (
+            <span style={{ color: 'var(--color-text-dim)', fontSize: '0.85rem' }}>
+              {user.email}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={logout}
+            style={{
+              background: 'rgba(255, 255, 255, 0.05)',
+              color: 'var(--color-text)',
+              border: '1px solid var(--color-border)',
+              borderRadius: '10px',
+              padding: '0.45rem 0.9rem',
+              fontSize: '0.85rem',
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            Log out
+          </button>
+        </div>
+
         <header style={{ marginBottom: '3rem', textAlign: 'center' }}>
           <h1 className="text-gradient" style={{ fontSize: '3.5rem', marginBottom: '0.5rem', fontWeight: '900' }}>SalesPulse</h1>
           <p style={{ color: 'var(--color-text-dim)', fontSize: '1.1rem', letterSpacing: '0.1rem', textTransform: 'uppercase' }}>Precision Outbound Strategy</p>
         </header>
 
         <nav style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '3rem' }}>
-          <button 
+          <button
             onClick={() => setActiveTab('metrics')}
             className={activeTab === 'metrics' ? 'glow-button' : 'glow-button'}
-            style={{ 
+            style={{
               background: activeTab === 'metrics' ? 'var(--color-primary)' : 'rgba(255,255,255,0.05)',
               boxShadow: activeTab === 'metrics' ? '0 0 20px var(--color-primary-glow)' : 'none',
               border: '1px solid var(--color-border)'
@@ -33,10 +72,10 @@ function App() {
           >
             Outreach Strategy
           </button>
-          <button 
+          <button
             onClick={() => setActiveTab('networking')}
             className={activeTab === 'networking' ? 'glow-button' : 'glow-button'}
-            style={{ 
+            style={{
               background: activeTab === 'networking' ? 'var(--color-primary)' : 'rgba(255,255,255,0.05)',
               boxShadow: activeTab === 'networking' ? '0 0 20px var(--color-primary-glow)' : 'none',
               border: '1px solid var(--color-border)'
