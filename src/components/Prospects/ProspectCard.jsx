@@ -6,6 +6,25 @@ import {
   OUTCOME_RESULT_OPTIONS,
   subscribeProspectOutcomes,
 } from '../../services/prospectService';
+import { getRecommendation } from '../../services/recommendationService';
+
+const CONFIDENCE_BADGE_STYLES = {
+  low: {
+    background: 'rgba(156, 163, 175, 0.14)',
+    border: '1px solid rgba(156, 163, 175, 0.35)',
+    color: '#d1d5db',
+  },
+  medium: {
+    background: 'rgba(6, 182, 212, 0.15)',
+    border: '1px solid rgba(6, 182, 212, 0.45)',
+    color: '#67e8f9',
+  },
+  high: {
+    background: 'rgba(16, 185, 129, 0.16)',
+    border: '1px solid rgba(16, 185, 129, 0.45)',
+    color: '#6ee7b7',
+  },
+};
 
 const RESULT_BADGE_STYLES = {
   'No Response': {
@@ -35,7 +54,7 @@ const OPTION_STYLE = {
   color: '#f9fafb',
 };
 
-function ProspectCard({ uid, prospect }) {
+function ProspectCard({ uid, prospect, recommendationUserData = null, onOutcomeLogged }) {
   const [outcomes, setOutcomes] = useState([]);
   const [loadingOutcomes, setLoadingOutcomes] = useState(true);
   const [outcomeError, setOutcomeError] = useState('');
@@ -67,6 +86,7 @@ function ProspectCard({ uid, prospect }) {
 
     try {
       await addProspectOutcome(uid, prospect.id, { channel, result });
+      onOutcomeLogged?.();
     } catch (err) {
       setOutcomeError(err?.message || 'Could not log outcome. Please try again.');
     } finally {
@@ -80,6 +100,19 @@ function ProspectCard({ uid, prospect }) {
     { label: 'Industry', value: prospect.industry },
     { label: 'Company Size', value: prospect.companySize },
   ];
+
+  const recommendation = getRecommendation(
+    {
+      jobTitle: prospect.jobTitle,
+      seniority: prospect.seniority,
+      department: prospect.department,
+      industry: prospect.industry,
+      companySize: prospect.companySize,
+    },
+    recommendationUserData,
+  );
+  const confidenceStyle =
+    CONFIDENCE_BADGE_STYLES[recommendation.confidence] || CONFIDENCE_BADGE_STYLES.low;
 
   return (
     <div
@@ -113,7 +146,7 @@ function ProspectCard({ uid, prospect }) {
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
           gap: '0.65rem',
-          marginBottom: '1.15rem',
+          marginBottom: '1rem',
         }}
       >
         {metadataFields.map(({ label, value }) => (
@@ -132,6 +165,49 @@ function ProspectCard({ uid, prospect }) {
             <div style={{ fontSize: '0.86rem', fontWeight: 600 }}>{value}</div>
           </div>
         ))}
+      </div>
+
+      <div
+        style={{
+          padding: '0.85rem 1rem',
+          borderRadius: '10px',
+          background: 'rgba(139, 92, 246, 0.08)',
+          border: '1px solid rgba(139, 92, 246, 0.28)',
+          marginBottom: '1.15rem',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '0.5rem',
+            flexWrap: 'wrap',
+            marginBottom: '0.35rem',
+          }}
+        >
+          <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+            Recommended Channel:{' '}
+            <span style={{ color: 'var(--color-text)' }}>
+              {recommendation.channel || 'Not enough data yet'}
+            </span>
+          </span>
+          <span
+            style={{
+              ...confidenceStyle,
+              fontSize: '0.72rem',
+              fontWeight: 600,
+              padding: '0.15rem 0.55rem',
+              borderRadius: '999px',
+              textTransform: 'capitalize',
+            }}
+          >
+            {recommendation.confidence} confidence
+          </span>
+        </div>
+        <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--color-text-dim)' }}>
+          {recommendation.reason}
+        </p>
       </div>
 
       <form

@@ -8,6 +8,7 @@ import OutreachDashboard from './components/Dashboard/OutreachDashboard';
 import NetworkingPlanner from './components/Networking/NetworkingPlanner';
 import ProspectTracker from './components/Prospects/ProspectTracker';
 import InsightsView from './components/Insights/InsightsView';
+import BaselinesView from './components/Settings/BaselinesView';
 
 function App() {
   const { user, loading, logout } = useAuth();
@@ -62,7 +63,7 @@ function App() {
           <p style={{ color: 'var(--color-text-dim)', fontSize: '1.1rem', letterSpacing: '0.1rem', textTransform: 'uppercase' }}>Precision Outbound Strategy</p>
         </header>
 
-        <nav style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '3rem' }}>
+        <nav style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '3rem', flexWrap: 'wrap' }}>
           <button
             onClick={() => setActiveTab('metrics')}
             className={activeTab === 'metrics' ? 'glow-button' : 'glow-button'}
@@ -107,6 +108,17 @@ function App() {
           >
             Insights
           </button>
+          <button
+            onClick={() => setActiveTab('baselines')}
+            className="glow-button"
+            style={{
+              background: activeTab === 'baselines' ? 'var(--color-primary)' : 'rgba(255,255,255,0.05)',
+              boxShadow: activeTab === 'baselines' ? '0 0 20px var(--color-primary-glow)' : 'none',
+              border: '1px solid var(--color-border)'
+            }}
+          >
+            Baselines
+          </button>
         </nav>
 
         {activeTab === 'metrics' && (
@@ -131,6 +143,12 @@ function App() {
         {activeTab === 'insights' && (
           <section style={{ paddingBottom: '5rem' }}>
             <InsightsView />
+          </section>
+        )}
+
+        {activeTab === 'baselines' && (
+          <section style={{ paddingBottom: '5rem' }}>
+            <BaselinesView />
           </section>
         )}
       </main>

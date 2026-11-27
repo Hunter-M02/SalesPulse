@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../../hooks/useAuth';
+import { subscribeBaselines } from '../../services/baselineService';
+import { fetchUserOutreachSummary } from '../../services/insightsService';
 import { subscribeProspects } from '../../services/prospectService';
 import LogProspectForm from './LogProspectForm';
 import ProspectCard from './ProspectCard';
@@ -7,13 +9,25 @@ import ProspectCard from './ProspectCard';
 function ProspectTracker() {
   const { user } = useAuth();
   const [prospects, setProspects] = useState([]);
+  const [insights, setInsights] = useState(null);
+  const [baselines, setBaselines] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  const refreshInsights = useCallback(async () => {
+    if (!user?.uid) return;
+    try {
+      const summary = await fetchUserOutreachSummary(user.uid);
+      setInsights(summary);
+    } catch {
+      // Recommendation socket falls back gracefully if insights are unavailable.
+    }
+  }, [user?.uid]);
 
   useEffect(() => {
     if (!user?.uid) return undefined;
 
-    const unsubscribe = subscribeProspects(
+    const unsubscribeProspects = subscribeProspects(
       user.uid,
       (items) => {
         setProspects(items);
@@ -26,8 +40,25 @@ function ProspectTracker() {
       },
     );
 
-    return unsubscribe;
-  }, [user?.uid]);
+    const unsubscribeBaselines = subscribeBaselines(
+      user.uid,
+      (data) => {
+        setBaselines(data);
+      },
+      () => {
+        // Recommendation socket falls back gracefully if baselines cannot be read.
+      },
+    );
+
+    refreshInsights();
+
+    return () => {
+      unsubscribeProspects();
+      unsubscribeBaselines();
+    };
+  }, [user?.uid, refreshInsights]);
+
+  const recommendationUserData = { insights, baselines };
 
   return (
     <div
@@ -84,7 +115,13 @@ function ProspectTracker() {
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             {prospects.map((prospect) => (
-              <ProspectCard key={prospect.id} uid={user.uid} prospect={prospect} />
+              <ProspectCard
+                key={prospect.id}
+                uid={user.uid}
+                prospect={prospect}
+                recommendationUserData={recommendationUserData}
+                onOutcomeLogged={refreshInsights}
+              />
             ))}
           </div>
         )}
