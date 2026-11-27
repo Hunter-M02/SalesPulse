@@ -7,6 +7,7 @@ import BusinessProfile from './components/Onboarding/BusinessProfile';
 import OutreachDashboard from './components/Dashboard/OutreachDashboard';
 import NetworkingPlanner from './components/Networking/NetworkingPlanner';
 import ProspectTracker from './components/Prospects/ProspectTracker';
+import InsightsView from './components/Insights/InsightsView';
 
 function App() {
   const { user, loading, logout } = useAuth();
@@ -95,6 +96,17 @@ function App() {
           >
             Prospects
           </button>
+          <button
+            onClick={() => setActiveTab('insights')}
+            className="glow-button"
+            style={{
+              background: activeTab === 'insights' ? 'var(--color-primary)' : 'rgba(255,255,255,0.05)',
+              boxShadow: activeTab === 'insights' ? '0 0 20px var(--color-primary-glow)' : 'none',
+              border: '1px solid var(--color-border)'
+            }}
+          >
+            Insights
+          </button>
         </nav>
 
         {activeTab === 'metrics' && (
@@ -113,6 +125,12 @@ function App() {
         {activeTab === 'prospects' && (
           <section style={{ paddingBottom: '5rem' }}>
             <ProspectTracker />
+          </section>
+        )}
+
+        {activeTab === 'insights' && (
+          <section style={{ paddingBottom: '5rem' }}>
+            <InsightsView />
           </section>
         )}
       </main>
