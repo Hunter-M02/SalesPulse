@@ -23,7 +23,7 @@ const OutreachDashboard = ({ targets, profile, setProfile }) => {
     <div style={{ marginTop: '2rem' }}>
       <h2 className="text-gradient" style={{ textAlign: 'center', marginBottom: '2rem' }}>Your Monthly Outreach Plan</h2>
       
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
         <div className="glass-card" style={{ padding: '1.5rem', textAlign: 'center' }}>
           <div style={{ fontSize: '0.9rem', color: 'var(--color-text-dim)' }}>New Clients Goal</div>
           <div style={{ fontSize: '2.5rem', fontWeight: '800' }}>{targets.clients}</div>
@@ -38,8 +38,8 @@ const OutreachDashboard = ({ targets, profile, setProfile }) => {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
-        <div className="glass-card" style={{ padding: '2rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '2rem' }}>
+        <div className="glass-card app-card">
           <h3>Target Breakdown</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginTop: '1.5rem' }}>
             {channels.map(ch => (
@@ -61,7 +61,7 @@ const OutreachDashboard = ({ targets, profile, setProfile }) => {
           </div>
         </div>
 
-        <div className="glass-card" style={{ padding: '2rem' }}>
+        <div className="glass-card app-card">
           <h3>Outreach Strategy Mix</h3>
           <p style={{ color: 'var(--color-text-dim)', fontSize: '0.85rem', marginBottom: '1.5rem' }}>
             Adjust the percentage weight of each channel.

@@ -64,14 +64,14 @@ function ProspectTracker() {
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
         gap: '2rem',
         alignItems: 'start',
       }}
     >
       <LogProspectForm uid={user.uid} />
 
-      <div className="glass-card" style={{ padding: '2rem' }}>
+      <div className="glass-card app-card">
         <div
           style={{
             display: 'flex',

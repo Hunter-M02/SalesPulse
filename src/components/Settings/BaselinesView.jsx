@@ -89,7 +89,7 @@ function BaselinesView() {
   };
 
   return (
-    <div className="glass-card" style={{ padding: '2rem', maxWidth: '620px', margin: '0 auto' }}>
+    <div className="glass-card app-card" style={{ width: '100%', maxWidth: '620px', margin: '0 auto' }}>
       <h2 className="text-gradient" style={{ marginBottom: '0.4rem' }}>
         Baseline Settings
       </h2>
@@ -140,7 +140,7 @@ function BaselinesView() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
               gap: '1rem',
             }}
           >

@@ -20,6 +20,8 @@ export const CITIES = [
   { name: 'Sydney', lat: -33.87, lon: 151.21 }
 ];
 
+export const celsiusToFahrenheit = (celsius) => Math.round((celsius * 9) / 5 + 32);
+
 export const getTacticalAdvice = (weather) => {
   if (!weather || !weather.daily) return "No weather data available.";
 
@@ -31,9 +33,9 @@ export const getTacticalAdvice = (weather) => {
   if (precipProb > 30) {
     advice = `High chance of rain (${precipProb}%). Confirm your venue is indoors and bring an umbrella.`;
   } else if (maxTemp > 30) {
-    advice = `Heatwave warning (${maxTemp}°C). Ensure hydration and check venue air conditioning.`;
+    advice = `Heatwave warning (${celsiusToFahrenheit(maxTemp)}°F). Ensure hydration and check venue air conditioning.`;
   } else if (maxTemp < 5) {
-    advice = `Cold weather (${maxTemp}°C). Dress warmly and check if venue has a coat check.`;
+    advice = `Cold weather (${celsiusToFahrenheit(maxTemp)}°F). Dress warmly and check if venue has a coat check.`;
   }
 
   return advice;

@@ -28,6 +28,10 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   display: flex;
@@ -38,6 +42,28 @@ body {
 
 #root {
   width: 100%;
+  min-width: 0;
+}
+
+.app-main {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.app-card {
+  padding: 2rem;
+}
+
+@media (max-width: 640px) {
+  .app-main {
+    padding: 1.25rem 1rem;
+  }
+
+  .app-card {
+    padding: 1.25rem;
+  }
 }
 
 .glass-card {

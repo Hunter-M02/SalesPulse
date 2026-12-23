@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { fetchWeather, CITIES, getTacticalAdvice } from '../../services/weatherService';
+import { fetchWeather, CITIES, celsiusToFahrenheit, getTacticalAdvice } from '../../services/weatherService';
 
 const NetworkingPlanner = () => {
   const [events, setEvents] = useState([]);
@@ -28,8 +28,8 @@ const NetworkingPlanner = () => {
   };
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem' }}>
-      <div className="glass-card" style={{ padding: '2rem' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 350px), 1fr))', gap: '2rem' }}>
+      <div className="glass-card app-card">
         <h3>Planning Networking Events</h3>
         <form onSubmit={addEvent} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1.5rem' }}>
           <div>
@@ -37,7 +37,7 @@ const NetworkingPlanner = () => {
             <input name="eventName" className="input-field" placeholder="e.g. Tech Mixer 2026" required />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem' }}>
             <div>
               <label style={{ display: 'block', fontSize: '0.8rem', marginBottom: '0.5rem' }}>Location</label>
               <select 
@@ -61,8 +61,8 @@ const NetworkingPlanner = () => {
         {weatherData && !loading && (
           <div style={{ marginTop: '2rem', padding: '1.5rem', background: 'rgba(255,255,255,0.05)', borderRadius: '12px' }}>
             <div style={{ fontSize: '0.9rem', color: 'var(--color-primary)', fontWeight: 'bold', marginBottom: '0.5rem' }}>Current Forecast for {selectedCity.name}</div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div style={{ fontSize: '1.8rem', fontWeight: 'bold' }}>{weatherData.daily.temperature_2m_max[0]}°C / {weatherData.daily.temperature_2m_min[0]}°C</div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+              <div style={{ fontSize: '1.8rem', fontWeight: 'bold' }}>{celsiusToFahrenheit(weatherData.daily.temperature_2m_max[0])}°F / {celsiusToFahrenheit(weatherData.daily.temperature_2m_min[0])}°F</div>
               <div style={{ textAlign: 'right' }}>
                 <span style={{ fontSize: '0.8rem', color: 'var(--color-text-dim)' }}>Precip. Chance</span>
                 <div style={{ fontWeight: 'bold' }}>{weatherData.daily.precipitation_probability_max[0]}%</div>
@@ -75,7 +75,7 @@ const NetworkingPlanner = () => {
         )}
       </div>
 
-      <div className="glass-card" style={{ padding: '2rem' }}>
+      <div className="glass-card app-card">
          <h3>Upcoming Events</h3>
          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1.5rem' }}>
             {events.length === 0 ? (

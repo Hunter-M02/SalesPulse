@@ -21,7 +21,7 @@ function App() {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', width: '100vw', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ minHeight: '100vh', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <p style={{ color: 'var(--color-text-dim)', fontSize: '1rem' }}>Loading...</p>
       </div>
     );
@@ -32,11 +32,11 @@ function App() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', width: '100vw' }}>
-      <main style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+    <div style={{ minHeight: '100vh', width: '100%' }}>
+      <main className="app-main">
+        <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
           {user.email && (
-            <span style={{ color: 'var(--color-text-dim)', fontSize: '0.85rem' }}>
+            <span style={{ color: 'var(--color-text-dim)', fontSize: '0.85rem', overflowWrap: 'anywhere' }}>
               {user.email}
             </span>
           )}
@@ -59,7 +59,7 @@ function App() {
         </div>
 
         <header style={{ marginBottom: '3rem', textAlign: 'center' }}>
-          <h1 className="text-gradient" style={{ fontSize: '3.5rem', marginBottom: '0.5rem', fontWeight: '900' }}>SalesPulse</h1>
+          <h1 className="text-gradient" style={{ fontSize: 'clamp(2.25rem, 10vw, 3.5rem)', marginBottom: '0.5rem', fontWeight: '900' }}>SalesPulse</h1>
           <p style={{ color: 'var(--color-text-dim)', fontSize: '1.1rem', letterSpacing: '0.1rem', textTransform: 'uppercase' }}>Precision Outbound Strategy</p>
         </header>
 

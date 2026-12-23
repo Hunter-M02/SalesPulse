@@ -62,11 +62,11 @@ function AuthScreen() {
     <div
       style={{
         minHeight: '100vh',
-        width: '100vw',
+        width: '100%',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '2rem',
+        padding: '1.25rem',
         boxSizing: 'border-box',
       }}
     >
@@ -91,7 +91,7 @@ function AuthScreen() {
           </p>
         </header>
 
-        <div className="glass-card" style={{ padding: '2rem' }}>
+        <div className="glass-card app-card">
           <div
             style={{
               display: 'grid',

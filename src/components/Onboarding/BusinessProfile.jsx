@@ -10,7 +10,7 @@ const BusinessProfile = ({ profile, setProfile }) => {
   };
 
   return (
-    <div className="glass-card" style={{ padding: '2rem', maxWidth: '500px', margin: '2rem auto' }}>
+    <div className="glass-card app-card" style={{ width: '100%', maxWidth: '500px', margin: '2rem auto' }}>
       <h2 className="text-gradient">Business Profile</h2>
       <p style={{ color: 'var(--color-text-dim)', marginBottom: '1.5rem' }}> Set your goals and conversion rates to generate your outreach strategy.</p>
       
@@ -39,7 +39,7 @@ const BusinessProfile = ({ profile, setProfile }) => {
           />
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', gap: '1rem' }}>
           <div>
             <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.8rem' }}>Lead &rarr; Meeting (%)</label>
             <input 
